@@ -4,7 +4,7 @@ description: "Discover how Ryan Holiday's Ego Is the Enemy can transform your li
 pubDate: 2026-11-29
 category: "Self-Help"
 tags: ["Ryan Holiday","Ego Is the Enemy","Personal Growth","Stoicism","Book Review"]
-coverImage: "/images/blog/ego-is-the-enemy-fallback.webp"
+coverImage: "/images/blog/ego-is-the-enemy.webp"
 amazonLink: "https://www.amazon.com/s?k=Ego%20Is%20the%20Enemy&tag=shubhstor0de4-21"
 draft: false
 featured: false
