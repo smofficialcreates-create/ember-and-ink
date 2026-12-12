@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-const clamp = THREE.MathUtils.clamp;
 const lerp = THREE.MathUtils.lerp;
 
 function makeRng(seed = 731) {
@@ -306,7 +305,7 @@ function createTree(scene, mobile, rng) {
   const rootDirections = [
     [-1, 0.2, 0.5], [1, 0.15, 0.3], [-0.35, 0.1, -1], [0.55, 0.1, 1],
   ];
-  for (const [x, y, z] of rootDirections) {
+  for (const [x, , z] of rootDirections) {
     const end = base.clone().add(new THREE.Vector3(x * 1.1, 0.13, z * 0.75));
     const mid = base.clone().lerp(end, 0.48).add(new THREE.Vector3(0, 0.16, 0));
     tree.add(makeTaperedBranch([base.clone(), mid, end], 0.22, 0.025, barkMat, 8));

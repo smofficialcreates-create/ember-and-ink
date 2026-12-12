@@ -119,28 +119,40 @@ const { posts } = Astro.props;
   import { mountSakuraPetals } from '../scripts/anime-particles.js';
   import gsap from 'gsap';
 
-  // Mount sakura petals
-  const canvas = document.getElementById('library-petals-canvas');
-  if (canvas instanceof HTMLCanvasElement) {
-    mountSakuraPetals(canvas, { count: 35 });
+  let cleanupPetals: (() => void) | undefined;
+
+  function initSceneLibrary() {
+    cleanupPetals?.();
+    cleanupPetals = undefined;
+
+    const canvas = document.getElementById('library-petals-canvas');
+    if (canvas instanceof HTMLCanvasElement) {
+      cleanupPetals = mountSakuraPetals(canvas, { count: 35 });
+    }
+
+    const bg = document.getElementById('library-bg');
+    const section = document.getElementById('interactive-library');
+
+    if (bg && section && !section.dataset.parallaxBound && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.dataset.parallaxBound = 'true';
+      const moveX = gsap.quickTo(bg, 'x', { duration: 0.8, ease: 'power2.out' });
+      const moveY = gsap.quickTo(bg, 'y', { duration: 0.8, ease: 'power2.out' });
+
+      section.addEventListener('pointermove', (e) => {
+        const rect = section.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        moveX(xNorm * -15);
+        moveY(yNorm * -10);
+      }, { passive: true });
+    }
   }
 
-  // Mouse Parallax on library background
-  const bg = document.getElementById('library-bg');
-  const section = document.getElementById('interactive-library');
-
-  if (bg && section && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const moveX = gsap.quickTo(bg, 'x', { duration: 0.8, ease: 'power2.out' });
-    const moveY = gsap.quickTo(bg, 'y', { duration: 0.8, ease: 'power2.out' });
-
-    section.addEventListener('pointermove', (e) => {
-      const rect = section.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      moveX(xNorm * -15);
-      moveY(yNorm * -10);
-    }, { passive: true });
-  }
+  document.addEventListener('astro:page-load', initSceneLibrary);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupPetals?.();
+    cleanupPetals = undefined;
+  });
 </script>
 

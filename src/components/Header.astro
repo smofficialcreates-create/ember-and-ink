@@ -80,3 +80,12 @@ const isActive = (href: string) =>
     </details>
   </div>
 </header>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const mobileMenu = document.querySelector('header details');
+    if (mobileMenu instanceof HTMLDetailsElement) {
+      mobileMenu.open = false;
+    }
+  });
+</script>

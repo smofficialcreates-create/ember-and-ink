@@ -322,7 +322,7 @@ export function mountTranquilityScene(canvas) {
       this.vx = Math.random() * 0.08 - 0.02;
       this.vy = Math.random() * 0.06;
     }
-    update(t) {
+    update() {
       this.phase += 0.04 * this.speed;
       this.x    += this.vx;
       this.y    += this.vy;

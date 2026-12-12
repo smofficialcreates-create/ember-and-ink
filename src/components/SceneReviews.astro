@@ -159,34 +159,39 @@ const reviewPosts = posts.slice(0, 3);
 </section>
 
 <script>
-  // Tab switching logic for review book pages
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.review-tab');
-  const panes = document.querySelectorAll<HTMLElement>('.review-pane');
+  function initSceneReviews() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.review-tab');
+    const panes = document.querySelectorAll<HTMLElement>('.review-pane');
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = tab.dataset.tabIndex;
-      if (idx === undefined) return;
+    tabs.forEach((tab) => {
+      if (tab.dataset.bound) return;
+      tab.dataset.bound = 'true';
+      tab.addEventListener('click', () => {
+        const idx = tab.dataset.tabIndex;
+        if (idx === undefined) return;
 
-      // Update tabs
-      tabs.forEach((t) => {
-        t.classList.remove('bg-[#5c1f2c]', 'text-[#fffaf0]', 'border-[#5c1f2c]', 'shadow-md');
-        t.classList.add('bg-[#fffdf7]', 'text-[#6e6155]', 'border-[#d8cdbb]');
-      });
-      tab.classList.remove('bg-[#fffdf7]', 'text-[#6e6155]', 'border-[#d8cdbb]');
-      tab.classList.add('bg-[#5c1f2c]', 'text-[#fffaf0]', 'border-[#5c1f2c]', 'shadow-md');
+        tabs.forEach((t) => {
+          t.classList.remove('bg-[#5c1f2c]', 'text-[#fffaf0]', 'border-[#5c1f2c]', 'shadow-md');
+          t.classList.add('bg-[#fffdf7]', 'text-[#6e6155]', 'border-[#d8cdbb]');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.remove('bg-[#fffdf7]', 'text-[#6e6155]', 'border-[#d8cdbb]');
+        tab.classList.add('bg-[#5c1f2c]', 'text-[#fffaf0]', 'border-[#5c1f2c]', 'shadow-md');
+        tab.setAttribute('aria-selected', 'true');
 
-      // Update panes
-      panes.forEach((p) => {
-        if (p.dataset.paneIndex === idx) {
-          p.classList.remove('hidden');
-          p.classList.add('block');
-        } else {
-          p.classList.add('hidden');
-          p.classList.remove('block');
-        }
+        panes.forEach((p) => {
+          if (p.dataset.paneIndex === idx) {
+            p.classList.remove('hidden');
+            p.classList.add('block');
+          } else {
+            p.classList.add('hidden');
+            p.classList.remove('block');
+          }
+        });
       });
     });
-  });
+  }
+
+  document.addEventListener('astro:page-load', initSceneReviews);
 </script>
 

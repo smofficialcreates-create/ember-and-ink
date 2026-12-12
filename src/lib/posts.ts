@@ -49,8 +49,17 @@ export async function getPostsByCategory(categoryLabel: string): Promise<BlogPos
  * stored tag; if you want case-insensitive lookup, normalize upstream).
  */
 export async function getPostsByTag(tag: string): Promise<BlogPost[]> {
+  const targetSlug = slugify(tag);
   const posts = await getPublishedPosts();
-  return posts.filter((p) => p.data.tags.includes(tag));
+  return posts.filter((p) => p.data.tags.some((t) => slugify(t) === targetSlug));
+}
+
+/**
+ * Posts that carry a tag matching the given URL slug.
+ */
+export async function getPostsByTagSlug(tagSlug: string): Promise<BlogPost[]> {
+  const posts = await getPublishedPosts();
+  return posts.filter((p) => p.data.tags.some((t) => slugify(t) === tagSlug));
 }
 
 /**
@@ -92,15 +101,39 @@ export async function getAllTags(): Promise<
   Array<{ tag: string; slug: string; count: number }>
 > {
   const posts = await getPublishedPosts();
-  const counts = new Map<string, number>();
+  const grouped = new Map<string, { count: number; variants: Map<string, number> }>();
 
   for (const post of posts) {
-    for (const tag of post.data.tags) {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    const seenSlugsInPost = new Set<string>();
+    for (const rawTag of post.data.tags) {
+      const slug = slugify(rawTag);
+      if (!slug || seenSlugsInPost.has(slug)) continue;
+      seenSlugsInPost.add(slug);
+
+      let entry = grouped.get(slug);
+      if (!entry) {
+        entry = { count: 0, variants: new Map() };
+        grouped.set(slug, entry);
+      }
+      entry.count += 1;
+      entry.variants.set(rawTag, (entry.variants.get(rawTag) ?? 0) + 1);
     }
   }
 
-  return Array.from(counts.entries())
-    .map(([tag, count]) => ({ tag, count, slug: slugify(tag) }))
+  const pickLabel = (variants: Map<string, number>): string => {
+    return Array.from(variants.entries()).sort((a, b) => {
+      // Prefer capitalized/spaced display labels over hyphenated lowercase, then higher count
+      const aHasSpaceOrUpper = /[A-Z ]/.test(a[0]) ? 1 : 0;
+      const bHasSpaceOrUpper = /[A-Z ]/.test(b[0]) ? 1 : 0;
+      return bHasSpaceOrUpper - aHasSpaceOrUpper || b[1] - a[1] || a[0].localeCompare(b[0]);
+    })[0][0];
+  };
+
+  return Array.from(grouped.entries())
+    .map(([slug, { count, variants }]) => ({
+      tag: pickLabel(variants),
+      slug,
+      count,
+    }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }

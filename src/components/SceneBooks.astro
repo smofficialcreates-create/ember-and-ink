@@ -198,54 +198,66 @@ const displayPosts = posts.slice(0, 3);
   import { mountTranquilityScene } from '../scripts/tranquility-scene.js';
   import gsap from 'gsap';
 
-  // Mount cinematic animation canvas
-  const canvas = document.getElementById('tranquility-canvas');
-  if (canvas instanceof HTMLCanvasElement) {
-    mountTranquilityScene(canvas);
-  }
+  let cleanupScene: (() => void) | undefined;
 
-  // 2.5D Mouse Parallax on background (desktop fine-pointer only)
-  const bg      = document.getElementById('tranquility-bg');
-  const section = document.getElementById('tranquility-shelf');
+  function initSceneBooks() {
+    cleanupScene?.();
+    cleanupScene = undefined;
 
-  if (
-    bg && section &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    const moveX = gsap.quickTo(bg, 'x', { duration: 0.9, ease: 'power2.out' });
-    const moveY = gsap.quickTo(bg, 'y', { duration: 0.9, ease: 'power2.out' });
+    const canvas = document.getElementById('tranquility-canvas');
+    if (canvas instanceof HTMLCanvasElement) {
+      cleanupScene = mountTranquilityScene(canvas);
+    }
 
-    section.addEventListener('pointermove', (e) => {
-      const rect = section.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const xNorm = ((e.clientX - rect.left) / rect.width  - 0.5) * 2;
-      const yNorm = ((e.clientY - rect.top)  / rect.height - 0.5) * 2;
-      moveX(xNorm * -18);
-      moveY(yNorm * -12);
-    }, { passive: true });
-  }
+    const bg      = document.getElementById('tranquility-bg');
+    const section = document.getElementById('tranquility-shelf');
 
-  // GSAP entrance animation (scroll-triggered via IntersectionObserver)
-  // NEVER animate opacity on the physical cards to guarantee 100% solid, opaque cards at all times.
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const content = section?.querySelector('.container-ember');
-    if (content) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            gsap.from(content.querySelectorAll('p, h2, a:not(.tranquility-card a)'), {
-              opacity: 0, y: 24, duration: 0.8, stagger: 0.08, ease: 'power3.out',
-            });
-            gsap.from(content.querySelectorAll('.tranquility-card'), {
-              y: 28, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'transform',
-            });
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(content);
+    if (
+      bg && section &&
+      !section.dataset.parallaxBound &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      section.dataset.parallaxBound = 'true';
+      const moveX = gsap.quickTo(bg, 'x', { duration: 0.9, ease: 'power2.out' });
+      const moveY = gsap.quickTo(bg, 'y', { duration: 0.9, ease: 'power2.out' });
+
+      section.addEventListener('pointermove', (e) => {
+        const rect = section.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const xNorm = ((e.clientX - rect.left) / rect.width  - 0.5) * 2;
+        const yNorm = ((e.clientY - rect.top)  / rect.height - 0.5) * 2;
+        moveX(xNorm * -18);
+        moveY(yNorm * -12);
+      }, { passive: true });
+    }
+
+    if (section && !section.dataset.animated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const content = section.querySelector('.container-ember');
+      if (content) {
+        section.dataset.animated = 'true';
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              gsap.from(content.querySelectorAll('p, h2, a:not(.tranquility-card a)'), {
+                opacity: 0, y: 24, duration: 0.8, stagger: 0.08, ease: 'power3.out',
+              });
+              gsap.from(content.querySelectorAll('.tranquility-card'), {
+                y: 28, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'transform',
+              });
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.15 }
+        );
+        observer.observe(content);
+      }
     }
   }
+
+  document.addEventListener('astro:page-load', initSceneBooks);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupScene?.();
+    cleanupScene = undefined;
+  });
 </script>

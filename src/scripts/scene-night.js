@@ -182,7 +182,6 @@ export function mountNightScene(canvas) {
     raf = requestAnimationFrame(animate);
     if (!visible) return;
 
-    const dt = clock.getDelta();
     const t = clock.getElapsedTime();
 
     pointer.x += (pointer.tx - pointer.x) * 0.03;

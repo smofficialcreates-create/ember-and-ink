@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Creates an elegant canvas texture for the book cover.
  * Loads actual cover image if available, else renders a rich literary binding.
  */
-function makeBookCoverTexture(imageUrl, title, author = 'Ember & Ink') {
+function makeBookCoverTexture(imageUrl, title) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 768;

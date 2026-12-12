@@ -4,8 +4,7 @@ import path from 'path';
 import sharp from 'sharp';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const PRIMARY_MODEL = 'gemini-3.5-flash-lite'; 
-const FALLBACK_MODEL = 'gemini-3.8-flash';     
+const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
 
 const BOOKS_FILE = path.join(process.cwd(), 'scripts', 'books.txt');
 const blogImgDir = path.join(process.cwd(), 'public', 'images', 'blog');

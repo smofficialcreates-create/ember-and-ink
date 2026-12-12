@@ -157,36 +157,48 @@
   import { mountSakuraPetals } from '../scripts/anime-particles.js';
   import gsap from 'gsap';
 
-  // Mount sakura petals
-  const canvas = document.getElementById('hero-petals-canvas');
-  if (canvas instanceof HTMLCanvasElement) {
-    mountSakuraPetals(canvas);
+  let cleanupPetals: (() => void) | undefined;
+
+  function initHeroDreamscape() {
+    cleanupPetals?.();
+    cleanupPetals = undefined;
+
+    const canvas = document.getElementById('hero-petals-canvas');
+    if (canvas instanceof HTMLCanvasElement) {
+      cleanupPetals = mountSakuraPetals(canvas);
+    }
+
+    const bg = document.getElementById('hero-anime-bg');
+    const hero = document.getElementById('hero');
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (bg && hero && isFinePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !hero.dataset.parallaxBound) {
+      hero.dataset.parallaxBound = 'true';
+      const moveX = gsap.quickTo(bg, 'x', { duration: 0.8, ease: 'power2.out' });
+      const moveY = gsap.quickTo(bg, 'y', { duration: 0.8, ease: 'power2.out' });
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        moveX(xNorm * -18);
+        moveY(yNorm * -14);
+      }, { passive: true });
+    }
+
+    if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !hero.dataset.animated) {
+      hero.dataset.animated = 'true';
+      gsap.from('.hero-eyebrow', { opacity: 0, y: 20, duration: 1, delay: 0.2, ease: 'power3.out' });
+      gsap.from('.hero-title', { opacity: 0, y: 35, duration: 1.2, delay: 0.35, ease: 'power3.out' });
+      gsap.from('.hero-subtext', { opacity: 0, y: 25, duration: 1, delay: 0.6, ease: 'power3.out' });
+      gsap.from('.hero-cta-row', { opacity: 0, y: 20, duration: 1, delay: 0.75, ease: 'power3.out' });
+    }
   }
 
-  // 2.5D Mouse Parallax on illustrated background (desktop fine-pointer only to keep mobile touch scroll native & silky smooth)
-  const bg = document.getElementById('hero-anime-bg');
-  const hero = document.getElementById('hero');
-  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (bg && hero && isFinePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const moveX = gsap.quickTo(bg, 'x', { duration: 0.8, ease: 'power2.out' });
-    const moveY = gsap.quickTo(bg, 'y', { duration: 0.8, ease: 'power2.out' });
-
-    hero.addEventListener('pointermove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      moveX(xNorm * -18);
-      moveY(yNorm * -14);
-    }, { passive: true });
-  }
-
-  // GSAP Entrance
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.from('.hero-eyebrow', { opacity: 0, y: 20, duration: 1, delay: 0.2, ease: 'power3.out' });
-    gsap.from('.hero-title', { opacity: 0, y: 35, duration: 1.2, delay: 0.35, ease: 'power3.out' });
-    gsap.from('.hero-subtext', { opacity: 0, y: 25, duration: 1, delay: 0.6, ease: 'power3.out' });
-    gsap.from('.hero-cta-row', { opacity: 0, y: 20, duration: 1, delay: 0.75, ease: 'power3.out' });
-  }
+  document.addEventListener('astro:page-load', initHeroDreamscape);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupPetals?.();
+    cleanupPetals = undefined;
+  });
 </script>

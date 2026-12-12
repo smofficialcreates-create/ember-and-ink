@@ -36,7 +36,7 @@ function makeWoodTexture(baseColor = '#3e2417', grainColor = '#24140b') {
   return texture;
 }
 
-export function mountLibraryScene(canvas, onSelectBook) {
+export function mountLibraryScene(canvas) {
   if (!canvas) return () => {};
 
   const mobile = window.matchMedia('(max-width: 760px)').matches;
@@ -234,14 +234,10 @@ export function mountLibraryScene(canvas, onSelectBook) {
   observer.observe(canvas);
   resize();
 
-  const clock = new THREE.Clock();
-
   const animate = () => {
     if (disposed) return;
     raf = requestAnimationFrame(animate);
     if (!visible) return;
-
-    const t = clock.getElapsedTime();
 
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;

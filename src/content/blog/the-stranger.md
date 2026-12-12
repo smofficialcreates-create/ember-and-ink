@@ -4,7 +4,7 @@ description: "Explore Albert Camus's classic novel The Stranger. Discover themes
 pubDate: 2026-11-19
 category: "Contemporary Fiction"
 tags: ["The Stranger","Albert Camus","Classic Literature","Existentialism","Absurdism","Book Review"]
-coverImage: "/images/blog/the-stranger-fallback.webp"
+coverImage: "/images/blog/the-stranger.webp"
 amazonLink: "https://www.amazon.com/s?k=The%20Stranger&tag=shubhstor0de4-21"
 draft: false
 featured: false

@@ -300,9 +300,9 @@ export function mountWaterfallMist(canvas) {
 
   class MistParticle {
     constructor() {
-      this.reset(true);
+      this.reset();
     }
-    reset(initial = false) {
+    reset() {
       this.x = Math.random() * width;
       this.y = initial ? Math.random() * height : height + Math.random() * 30;
       this.radius = Math.random() * 40 + 30;
@@ -331,9 +331,9 @@ export function mountWaterfallMist(canvas) {
 
   class SprayMote {
     constructor() {
-      this.reset(true);
+      this.reset();
     }
-    reset(initial = false) {
+    reset() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.r = Math.random() * 1.8 + 0.8;

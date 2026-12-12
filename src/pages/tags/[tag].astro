@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PostCard from '@components/PostCard.astro';
-import { getAllTags, getPostsByTag } from '@lib/posts';
+import { getAllTags, getPostsByTagSlug } from '@lib/posts';
 import { SITE } from '@lib/site';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -13,7 +13,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
       params: { tag: t.slug },
       props: {
         tagName: t.tag,
-        posts: await getPostsByTag(t.tag),
+        tagSlug: t.slug,
+        posts: await getPostsByTagSlug(t.slug),
       },
     })),
   );
@@ -21,16 +22,17 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 interface Props {
   tagName: string;
-  posts: Awaited<ReturnType<typeof getPostsByTag>>;
+  tagSlug: string;
+  posts: Awaited<ReturnType<typeof getPostsByTagSlug>>;
 }
 
-const { tagName, posts } = Astro.props;
+const { tagName, tagSlug, posts } = Astro.props;
 ---
 
 <BaseLayout
   title={`#${tagName}`}
   description={`Posts tagged "${tagName}" on Ember & Ink.`}
-  url={`${SITE.url}/tags/${tagName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
+  url={`${SITE.url}/tags/${tagSlug}/`}
 >
   <section class="container-ember py-16 md:py-24">
     <header class="max-w-2xl">
