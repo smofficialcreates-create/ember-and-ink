@@ -1,0 +1,640 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@lib/posts';
+import { getBookEditorialMeta } from '@lib/book-meta';
+import { withAmazonTag, buildAmazonSearchUrl } from '@lib/amazon';
+import { MOODS, inferMoods } from '@lib/shelfStore';
+import { SITE } from '@lib/site';
+
+const posts = await getPublishedPosts();
+const catalog = posts.map((post) => {
+  const meta = getBookEditorialMeta(post);
+  const amazonUrl = withAmazonTag(post.data.amazonLink) || buildAmazonSearchUrl(meta.bookTitle, 'in');
+  return {
+    id: post.id,
+    title: meta.bookTitle,
+    author: meta.author,
+    coverImage: post.data.coverImage || '',
+    category: post.data.category,
+    amazonUrl,
+    reviewUrl: `/blog/${post.id}/`,
+    moods: inferMoods(post.data.category, post.data.tags),
+    tags: post.data.tags.slice(0, 4),
+  };
+});
+
+const genres = Array.from(new Set(catalog.map((b) => b.category))).sort();
+---
+
+<BaseLayout
+  title="The Reading Sanctuary — My Bookshelf, Journal & Mood Finder"
+  description="Track your wishlist, currently reading, finished books, starred favorites, quotes, and lessons learned. Discover your next read by mood — zero login required."
+  url={`${SITE.url}/sanctuary/`}
+>
+  <section class="container-ember py-10 md:py-16">
+    {/* Header */}
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-line pb-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.26em] text-burgundy">
+          <span class="text-gold mr-1.5" aria-hidden="true">✦</span>
+          Interactive Reading Sanctuary
+        </p>
+        <h1 class="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy">
+          Your Personal Bookshelf &amp; Mood Room
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+          Save wishlists, mark starred favorites, log favorite quotes &amp; lessons, and discover books by mood. Saved privately in your browser — no account needed.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <button
+          type="button"
+          id="export-shelf-btn"
+          class="cursor-pointer rounded-pill border border-line bg-paper px-4 py-2 text-xs font-semibold text-ink hover:border-gold transition-colors"
+        >
+          Export JSON
+        </button>
+        <label class="cursor-pointer rounded-pill border border-line bg-paper px-4 py-2 text-xs font-semibold text-ink hover:border-gold transition-colors">
+          Import Backup
+          <input type="file" id="import-shelf-input" accept="application/json" class="hidden" />
+        </label>
+        <a
+          href="/free-tracker/"
+          class="rounded-pill bg-gold-soft px-4 py-2 text-xs font-semibold text-burgundy hover:bg-gold/50 transition-colors"
+        >
+          Printable PDF ↗
+        </a>
+      </div>
+    </header>
+
+    {/* Navigation Tabs */}
+    <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Sanctuary sections">
+      <button type="button" data-sanctuary-tab="discover" class="sanctuary-tab cursor-pointer rounded-pill px-5 py-2.5 text-sm font-semibold bg-burgundy text-paper transition-colors">
+        Discover by Mood
+      </button>
+      <button type="button" data-sanctuary-tab="shelf" class="sanctuary-tab cursor-pointer rounded-pill px-5 py-2.5 text-sm font-semibold bg-paper border border-line text-ink hover:border-gold transition-colors">
+        My Shelf (<span id="tab-shelf-count">0</span>)
+      </button>
+      <button type="button" data-sanctuary-tab="journal" class="sanctuary-tab cursor-pointer rounded-pill px-5 py-2.5 text-sm font-semibold bg-paper border border-line text-ink hover:border-gold transition-colors">
+        Book Journal
+      </button>
+      <button type="button" data-sanctuary-tab="stats" class="sanctuary-tab cursor-pointer rounded-pill px-5 py-2.5 text-sm font-semibold bg-paper border border-line text-ink hover:border-gold transition-colors">
+        Stats
+      </button>
+    </div>
+
+    {/* TAB 1: DISCOVER BY MOOD */}
+    <div id="panel-discover" class="sanctuary-panel mt-8">
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <input
+          id="discover-search"
+          type="search"
+          placeholder="Search our curated books (or hit Enter to search Open Library)..."
+          class="flex-1 rounded-pill border border-line bg-paper px-5 py-3 text-sm text-ink focus:border-gold focus:outline-none"
+        />
+        <select
+          id="discover-genre"
+          class="rounded-pill border border-line bg-paper px-4 py-3 text-sm text-ink focus:border-gold focus:outline-none"
+        >
+          <option value="all">All Genres</option>
+          {genres.map((g) => <option value={g}>{g}</option>)}
+        </select>
+        <button
+          type="button"
+          id="ol-search-btn"
+          class="cursor-pointer rounded-pill bg-burgundy px-5 py-3 text-sm font-semibold text-paper hover:bg-burgundy-dark transition-colors shrink-0"
+        >
+          Search Open Library
+        </button>
+      </div>
+
+      {/* Mood Pills */}
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-mood="all" class="mood-pill cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-burgundy text-paper">
+          All Moods
+        </button>
+        {MOODS.map((m) => (
+          <button type="button" data-mood={m} class="mood-pill cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold transition-colors">
+            {m}
+          </button>
+        ))}
+      </div>
+
+      <div id="discover-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    {/* TAB 2: MY SHELF */}
+    <div id="panel-shelf" class="sanctuary-panel hidden mt-8">
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-status-filter="all" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-burgundy text-paper">All</button>
+        <button type="button" data-status-filter="want-to-read" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold">Want to Read</button>
+        <button type="button" data-status-filter="reading" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold">Reading Now</button>
+        <button type="button" data-status-filter="read" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold">Read</button>
+        <button type="button" data-status-filter="starred" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold">★ Starred</button>
+        <button type="button" data-status-filter="dnf" class="status-filter cursor-pointer rounded-pill px-4 py-1.5 text-xs font-semibold bg-paper border border-line text-ink hover:border-gold">DNF</button>
+      </div>
+
+      <div id="shelf-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    {/* TAB 3: BOOK JOURNAL */}
+    <div id="panel-journal" class="sanctuary-panel hidden mt-8">
+      <div id="journal-list" class="space-y-4"></div>
+    </div>
+
+    {/* TAB 4: STATS */}
+    <div id="panel-stats" class="sanctuary-panel hidden mt-8">
+      <div id="stats-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  {/* Journal Editor Modal */}
+  <div id="journal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-card bg-paper border border-gold/40 p-6 shadow-lift max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-line pb-3">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Book Journal</p>
+          <h2 id="jm-title" class="font-display text-2xl font-bold text-burgundy"></h2>
+        </div>
+        <button type="button" id="jm-close" class="cursor-pointer rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted hover:text-ink">
+          Close
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Vibe Check (one line)</label>
+          <input id="jm-vibe" type="text" placeholder="e.g., felt like autumn rain and old libraries" class="w-full rounded-lg border border-line bg-cream px-3 py-2 text-ink focus:border-gold focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">What I Learned / Key Takeaways</label>
+          <textarea id="jm-lessons" rows="3" placeholder="Reflections, lessons, or why this book stayed with you..." class="w-full rounded-lg border border-line bg-cream px-3 py-2 text-ink focus:border-gold focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Favorite Quote</label>
+          <textarea id="jm-quote" rows="2" placeholder="Paste a quote you loved..." class="w-full rounded-lg border border-line bg-cream px-3 py-2 text-ink focus:border-gold focus:outline-none"></textarea>
+          <input id="jm-page" type="text" placeholder="Page / Chapter (optional)" class="mt-2 w-40 rounded-lg border border-line bg-cream px-3 py-1.5 text-xs text-ink focus:border-gold focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Trope / Mood Tags (comma-separated)</label>
+          <input id="jm-tropes" type="text" placeholder="enemies to lovers, slow burn, found family" class="w-full rounded-lg border border-line bg-cream px-3 py-2 text-ink focus:border-gold focus:outline-none" />
+        </div>
+        <button type="button" id="jm-save" class="cursor-pointer w-full rounded-pill bg-burgundy py-3 text-sm font-semibold text-paper hover:bg-burgundy-dark transition-colors">
+          Save Journal Entry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script id="sanctuary-catalog" type="application/json" set:html={JSON.stringify(catalog)}></script>
+</BaseLayout>
+
+<script>
+  import {
+    loadShelf,
+    upsertBook,
+    removeBook,
+    exportShelfJson,
+    parseImportedShelf,
+    type ShelfBook,
+    type ShelfStatus,
+  } from '@lib/shelfStore';
+
+  function initSanctuary() {
+    const catalogEl = document.getElementById('sanctuary-catalog');
+    if (!catalogEl) return;
+
+    const catalog = JSON.parse(catalogEl.textContent || '[]') as Array<{
+      id: string;
+      title: string;
+      author: string;
+      coverImage: string;
+      category: string;
+      amazonUrl: string;
+      reviewUrl: string;
+      moods: string[];
+      tags: string[];
+    }>;
+
+    let state = loadShelf();
+    let activeMood = 'all';
+    let activeGenre = 'all';
+    let activeSearch = '';
+    let activeStatusFilter = 'all';
+    let externalResults: typeof catalog = [];
+    let editingBookId: string | null = null;
+
+    const shelfCountEl = document.getElementById('tab-shelf-count');
+    const discoverGrid = document.getElementById('discover-grid');
+    const shelfGrid = document.getElementById('shelf-grid');
+    const journalList = document.getElementById('journal-list');
+    const statsGrid = document.getElementById('stats-grid');
+
+    const updateCounts = () => {
+      if (shelfCountEl) shelfCountEl.textContent = String(state.books.length);
+    };
+
+    const escapeHtml = (s: string) =>
+      String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+
+    const renderDiscover = () => {
+      if (!discoverGrid) return;
+      const merged = [...catalog, ...externalResults];
+      const filtered = merged.filter((b) => {
+        const matchMood = activeMood === 'all' || b.moods.includes(activeMood);
+        const matchGenre = activeGenre === 'all' || b.category === activeGenre;
+        const q = activeSearch.toLowerCase().trim();
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.tags.some((t) => t.toLowerCase().includes(q));
+        return matchMood && matchGenre && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        discoverGrid.innerHTML = `<div class="col-span-full rounded-card border border-line bg-paper p-8 text-center text-sm text-muted">No matching books in this filter. Try clicking <strong>Search Open Library</strong> to find any book!</div>`;
+        return;
+      }
+
+      discoverGrid.innerHTML = filtered.slice(0, 30).map((b) => {
+        const saved = state.books.find((s) => s.id === b.id);
+        return `
+          <article class="rounded-card border border-line bg-paper p-5 shadow-soft flex flex-col justify-between gap-4">
+            <div class="flex gap-4">
+              <div class="w-16 h-24 rounded-lg overflow-hidden bg-cream border border-line shrink-0">
+                ${b.coverImage ? `<img src="${escapeHtml(b.coverImage)}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center p-1 text-[10px] text-center text-burgundy font-display">${escapeHtml(b.title)}</div>`}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-gold font-semibold">${escapeHtml(b.category)}</p>
+                <h3 class="font-display text-lg font-bold text-burgundy leading-snug line-clamp-2">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-muted mt-0.5">by ${escapeHtml(b.author)}</p>
+                <div class="mt-2 flex flex-wrap gap-1">
+                  ${b.moods.slice(0, 2).map((m) => `<span class="rounded-pill bg-cream border border-line px-2 py-0.5 text-[10px] text-ink">${escapeHtml(m)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-line">
+              <button type="button" data-add-id="${escapeHtml(b.id)}" class="cursor-pointer flex-1 rounded-pill ${saved ? 'bg-gold-soft text-burgundy' : 'bg-burgundy text-paper'} px-3 py-2 text-xs font-semibold hover:opacity-90 transition-opacity">
+                ${saved ? `On Shelf (${saved.status})` : '+ Add to Wishlist'}
+              </button>
+              <a href="${escapeHtml(b.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="rounded-pill border border-burgundy/30 bg-cream px-3 py-2 text-xs font-semibold text-burgundy hover:border-gold transition-colors">
+                Amazon ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      discoverGrid.querySelectorAll<HTMLButtonElement>('[data-add-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addId;
+          const item = merged.find((x) => x.id === id);
+          if (!item) return;
+          const existing = state.books.find((s) => s.id === item.id);
+          if (!existing) {
+            const newBook: ShelfBook = {
+              id: item.id,
+              title: item.title,
+              author: item.author,
+              coverImage: item.coverImage,
+              category: item.category,
+              amazonUrl: item.amazonUrl,
+              reviewUrl: item.reviewUrl,
+              status: 'want-to-read',
+              starred: false,
+              rating: 0,
+              moods: item.moods,
+              journal: { quotes: [], lessons: '', vibeNote: '', tropes: item.tags },
+              updatedAt: new Date().toISOString(),
+            };
+            state = upsertBook(state, newBook);
+            updateCounts();
+            renderDiscover();
+            renderShelf();
+            renderJournal();
+            renderStats();
+          }
+        });
+      });
+    };
+
+    const renderShelf = () => {
+      if (!shelfGrid) return;
+      const items = state.books.filter((b) => {
+        if (activeStatusFilter === 'all') return true;
+        if (activeStatusFilter === 'starred') return b.starred;
+        return b.status === activeStatusFilter;
+      });
+
+      if (items.length === 0) {
+        shelfGrid.innerHTML = `<div class="col-span-full rounded-card border border-line bg-paper p-8 text-center text-sm text-muted">Your shelf is empty here. Add books from <strong>Discover by Mood</strong>!</div>`;
+        return;
+      }
+
+      shelfGrid.innerHTML = items.map((b) => `
+        <article class="rounded-card border ${b.starred ? 'border-gold' : 'border-line'} bg-paper p-5 shadow-soft flex flex-col justify-between gap-4">
+          <div class="flex gap-4">
+            <div class="w-16 h-24 rounded-lg overflow-hidden bg-cream border border-line shrink-0">
+              ${b.coverImage ? `<img src="${escapeHtml(b.coverImage)}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center p-1 text-[10px] text-center text-burgundy font-display">${escapeHtml(b.title)}</div>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-burgundy leading-snug line-clamp-2">${escapeHtml(b.title)}</h3>
+                <button type="button" data-star-id="${escapeHtml(b.id)}" title="Toggle Starred Favorite" class="cursor-pointer text-lg leading-none ${b.starred ? 'text-gold' : 'text-line hover:text-gold'}">
+                  ${b.starred ? '★' : '☆'}
+                </button>
+              </div>
+              <p class="text-xs text-muted mt-0.5">by ${escapeHtml(b.author)}</p>
+              <div class="mt-2 flex items-center gap-1" aria-label="Rating">
+                ${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-rate-id="${escapeHtml(b.id)}" data-rate-val="${n}" class="cursor-pointer text-sm ${b.rating >= n ? 'text-gold' : 'text-line'}">★</button>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-3 border-t border-line">
+            <select data-status-id="${escapeHtml(b.id)}" class="w-full rounded-lg border border-line bg-cream px-3 py-1.5 text-xs font-medium text-ink">
+              <option value="want-to-read" ${b.status === 'want-to-read' ? 'selected' : ''}>Want to Read (Wishlist)</option>
+              <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>Reading Now</option>
+              <option value="read" ${b.status === 'read' ? 'selected' : ''}>Read</option>
+              <option value="dnf" ${b.status === 'dnf' ? 'selected' : ''}>Did Not Finish (DNF)</option>
+            </select>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-journal-id="${escapeHtml(b.id)}" class="cursor-pointer flex-1 rounded-pill bg-gold-soft px-3 py-1.5 text-xs font-semibold text-burgundy hover:bg-gold/50">
+                Journal / Notes
+              </button>
+              <a href="${escapeHtml(b.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="rounded-pill bg-burgundy px-3 py-1.5 text-xs font-semibold text-paper hover:bg-burgundy-dark">
+                Amazon ↗
+              </a>
+              <button type="button" data-remove-id="${escapeHtml(b.id)}" class="cursor-pointer rounded-pill border border-line px-2.5 py-1.5 text-xs text-muted hover:text-burgundy">
+                ×
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      shelfGrid.querySelectorAll<HTMLButtonElement>('[data-star-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = state.books.find((x) => x.id === btn.dataset.starId);
+          if (!b) return;
+          state = upsertBook(state, { ...b, starred: !b.starred });
+          renderShelf();
+          renderStats();
+        });
+      });
+
+      shelfGrid.querySelectorAll<HTMLButtonElement>('[data-rate-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = state.books.find((x) => x.id === btn.dataset.rateId);
+          if (!b) return;
+          state = upsertBook(state, { ...b, rating: Number(btn.dataset.rateVal) });
+          renderShelf();
+          renderStats();
+        });
+      });
+
+      shelfGrid.querySelectorAll<HTMLSelectElement>('[data-status-id]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const b = state.books.find((x) => x.id === sel.dataset.statusId);
+          if (!b) return;
+          const nextStatus = sel.value as ShelfStatus;
+          state = upsertBook(state, {
+            ...b,
+            status: nextStatus,
+            finishedAt: nextStatus === 'read' ? new Date().toISOString() : b.finishedAt,
+          });
+          renderDiscover();
+          renderShelf();
+          renderStats();
+        });
+      });
+
+      shelfGrid.querySelectorAll<HTMLButtonElement>('[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!btn.dataset.removeId) return;
+          state = removeBook(state, btn.dataset.removeId);
+          updateCounts();
+          renderDiscover();
+          renderShelf();
+          renderJournal();
+          renderStats();
+        });
+      });
+
+      shelfGrid.querySelectorAll<HTMLButtonElement>('[data-journal-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = state.books.find((x) => x.id === btn.dataset.journalId);
+          if (!b) return;
+          openJournalModal(b);
+        });
+      });
+    };
+
+    const renderJournal = () => {
+      if (!journalList) return;
+      const withNotes = state.books.filter(
+        (b) => b.journal.vibeNote || b.journal.lessons || b.journal.quotes.length > 0
+      );
+      if (withNotes.length === 0) {
+        journalList.innerHTML = `<div class="rounded-card border border-line bg-paper p-8 text-center text-sm text-muted">No journal entries yet. Open any book in <strong>My Shelf</strong> and click <strong>Journal / Notes</strong> to save quotes and lessons!</div>`;
+        return;
+      }
+      journalList.innerHTML = withNotes.map((b) => `
+        <article class="rounded-card border border-line bg-paper p-6 shadow-soft">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-burgundy">${escapeHtml(b.title)}</h3>
+              <p class="text-xs text-muted">by ${escapeHtml(b.author)}</p>
+            </div>
+            <button type="button" data-edit-journal="${escapeHtml(b.id)}" class="cursor-pointer rounded-pill bg-gold-soft px-3 py-1 text-xs font-semibold text-burgundy">Edit</button>
+          </div>
+          ${b.journal.vibeNote ? `<p class="mt-3 text-sm italic text-burgundy/90">“${escapeHtml(b.journal.vibeNote)}”</p>` : ''}
+          ${b.journal.lessons ? `<p class="mt-2 text-sm text-ink"><strong>Takeaways:</strong> ${escapeHtml(b.journal.lessons)}</p>` : ''}
+          ${b.journal.quotes.length ? `<div class="mt-3 space-y-2 border-l-2 border-gold pl-3">${b.journal.quotes.map((q) => `<p class="text-xs text-muted">“${escapeHtml(q.text)}” ${q.page ? `<span class="font-mono">— p. ${escapeHtml(q.page)}</span>` : ''}</p>`).join('')}</div>` : ''}
+        </article>
+      `).join('');
+
+      journalList.querySelectorAll<HTMLButtonElement>('[data-edit-journal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = state.books.find((x) => x.id === btn.dataset.editJournal);
+          if (b) openJournalModal(b);
+        });
+      });
+    };
+
+    const renderStats = () => {
+      if (!statsGrid) return;
+      const total = state.books.length;
+      const read = state.books.filter((b) => b.status === 'read').length;
+      const wishlist = state.books.filter((b) => b.status === 'want-to-read').length;
+      const starred = state.books.filter((b) => b.starred).length;
+      statsGrid.innerHTML = [
+        { label: 'Total on Shelf', value: total },
+        { label: 'Books Read', value: read },
+        { label: 'Wishlist', value: wishlist },
+        { label: 'Starred Favorites', value: starred },
+      ].map((s) => `
+        <div class="rounded-card border border-line bg-paper p-6 text-center shadow-soft">
+          <p class="font-display text-4xl font-bold text-burgundy">${s.value}</p>
+          <p class="mt-1 text-xs uppercase tracking-wider text-muted font-semibold">${s.label}</p>
+        </div>
+      `).join('');
+    };
+
+    // Modal
+    const modal = document.getElementById('journal-modal');
+    const jmTitle = document.getElementById('jm-title');
+    const jmVibe = document.getElementById('jm-vibe') as HTMLInputElement | null;
+    const jmLessons = document.getElementById('jm-lessons') as HTMLTextAreaElement | null;
+    const jmQuote = document.getElementById('jm-quote') as HTMLTextAreaElement | null;
+    const jmPage = document.getElementById('jm-page') as HTMLInputElement | null;
+    const jmTropes = document.getElementById('jm-tropes') as HTMLInputElement | null;
+
+    function openJournalModal(b: ShelfBook) {
+      editingBookId = b.id;
+      if (jmTitle) jmTitle.textContent = b.title;
+      if (jmVibe) jmVibe.value = b.journal.vibeNote || '';
+      if (jmLessons) jmLessons.value = b.journal.lessons || '';
+      if (jmQuote) jmQuote.value = '';
+      if (jmPage) jmPage.value = '';
+      if (jmTropes) jmTropes.value = (b.journal.tropes || []).join(', ');
+      modal?.classList.remove('hidden');
+      modal?.classList.add('flex');
+    }
+
+    document.getElementById('jm-close')?.addEventListener('click', () => {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+    });
+
+    document.getElementById('jm-save')?.addEventListener('click', () => {
+      if (!editingBookId) return;
+      const b = state.books.find((x) => x.id === editingBookId);
+      if (!b) return;
+      const quotes = [...b.journal.quotes];
+      const newQuote = jmQuote?.value.trim();
+      if (newQuote) quotes.unshift({ text: newQuote, page: jmPage?.value.trim() || undefined });
+      const tropes = (jmTropes?.value || '').split(',').map((t) => t.trim()).filter(Boolean);
+      state = upsertBook(state, {
+        ...b,
+        journal: {
+          ...b.journal,
+          vibeNote: jmVibe?.value.trim() || '',
+          lessons: jmLessons?.value.trim() || '',
+          quotes,
+          tropes,
+        },
+      });
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+      renderJournal();
+      renderShelf();
+    });
+
+    // Tabs
+    document.querySelectorAll<HTMLButtonElement>('.sanctuary-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.sanctuaryTab;
+        document.querySelectorAll('.sanctuary-tab').forEach((t) => {
+          t.classList.remove('bg-burgundy', 'text-paper');
+          t.classList.add('bg-paper', 'border', 'border-line', 'text-ink');
+        });
+        btn.classList.add('bg-burgundy', 'text-paper');
+        btn.classList.remove('bg-paper', 'border', 'border-line', 'text-ink');
+        document.querySelectorAll('.sanctuary-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`)?.classList.remove('hidden');
+      });
+    });
+
+    // Mood & Genre & Search
+    document.querySelectorAll<HTMLButtonElement>('.mood-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMood = btn.dataset.mood || 'all';
+        document.querySelectorAll('.mood-pill').forEach((p) => {
+          p.classList.remove('bg-burgundy', 'text-paper');
+          p.classList.add('bg-paper', 'border', 'border-line', 'text-ink');
+        });
+        btn.classList.add('bg-burgundy', 'text-paper');
+        btn.classList.remove('bg-paper', 'border', 'border-line', 'text-ink');
+        renderDiscover();
+      });
+    });
+
+    document.getElementById('discover-genre')?.addEventListener('change', (e) => {
+      activeGenre = (e.target as HTMLSelectElement).value;
+      renderDiscover();
+    });
+
+    document.getElementById('discover-search')?.addEventListener('input', (e) => {
+      activeSearch = (e.target as HTMLInputElement).value;
+      renderDiscover();
+    });
+
+    document.getElementById('ol-search-btn')?.addEventListener('click', async () => {
+      const q = activeSearch.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8`);
+        const data = await res.json();
+        externalResults = (data.docs || []).map((d: any) => ({
+          id: `ol-${String(d.key || '').replace('/works/', '')}`,
+          title: d.title || 'Untitled',
+          author: (d.author_name && d.author_name[0]) || 'Unknown Author',
+          coverImage: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '',
+          category: 'Open Library',
+          amazonUrl: `https://www.amazon.in/s?k=${encodeURIComponent(d.title || '')}&tag=shubhstor0de4-21`,
+          reviewUrl: '',
+          moods: ['Escapist'],
+          tags: [],
+        }));
+        renderDiscover();
+      } catch {}
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.status-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeStatusFilter = btn.dataset.statusFilter || 'all';
+        document.querySelectorAll('.status-filter').forEach((p) => {
+          p.classList.remove('bg-burgundy', 'text-paper');
+          p.classList.add('bg-paper', 'border', 'border-line', 'text-ink');
+        });
+        btn.classList.add('bg-burgundy', 'text-paper');
+        btn.classList.remove('bg-paper', 'border', 'border-line', 'text-ink');
+        renderShelf();
+      });
+    });
+
+    // Export / Import JSON
+    document.getElementById('export-shelf-btn')?.addEventListener('click', () => {
+      const blob = new Blob([exportShelfJson(state)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ember-ink-shelf-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('import-shelf-input')?.addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const imported = parseImportedShelf(text);
+      if (imported) {
+        state = imported;
+        window.localStorage.setItem('ember-ink-shelf-v1', JSON.stringify(state));
+        updateCounts();
+        renderDiscover();
+        renderShelf();
+        renderJournal();
+        renderStats();
+      }
+    });
+
+    updateCounts();
+    renderDiscover();
+    renderShelf();
+    renderJournal();
+    renderStats();
+  }
+
+  document.addEventListener('astro:page-load', initSanctuary);
+</script>

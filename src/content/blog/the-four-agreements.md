@@ -5,7 +5,7 @@ pubDate: 2026-11-28
 category: "Self-Help"
 tags: ["personal growth","mindfulness","spiritual growth","mental health","classic self-help"]
 coverImage: "/images/blog/the-four-agreements.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Four%20Agreements&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Four%20Agreements&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

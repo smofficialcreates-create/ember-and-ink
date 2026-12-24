@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Poetry & Essays"
 tags: ["Hindi Literature","Classic Poetry","Madhushala","Harivansh Rai Bachchan","Indian Classics"]
 coverImage: "/images/blog/madhushala.webp"
-amazonLink: "https://www.amazon.com/s?k=Madhushala&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Madhushala&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

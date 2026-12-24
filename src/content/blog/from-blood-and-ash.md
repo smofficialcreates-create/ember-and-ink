@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Fantasy Romance"
 tags: ["From Blood and Ash","Jennifer L. Armentrout","Fantasy Romance","Romantasy","BookTok","Enemies to Lovers"]
 coverImage: "/images/blog/from-blood-and-ash.webp"
-amazonLink: "https://www.amazon.com/s?k=From%20Blood%20and%20Ash&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=From%20Blood%20and%20Ash&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

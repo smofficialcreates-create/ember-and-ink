@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Self-Help"
 tags: ["Dale Carnegie","How to Win Friends and Influence People","Self-Help Books","Communication Skills","Leadership"]
 coverImage: "/images/blog/how-to-win-friends-and-influence-people.webp"
-amazonLink: "https://www.amazon.com/s?k=How%20to%20Win%20Friends%20and%20Influence%20People&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=How%20to%20Win%20Friends%20and%20Influence%20People&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

@@ -6,7 +6,7 @@ category: "Fantasy Romance"
 tags: ["fantasy-romance", "dragons", "slow-burn", "romantasy"]
 coverImage: "/images/blog/fantasy-romance-fourth-wing.svg"
 coverAlt: "Fourth Wing-inspired cover art with a gold diamond emblem on burgundy"
-amazonLink: "https://www.amazon.com/dp/1649374046"
+amazonLink: "https://www.amazon.in/s?k=Fourth%20Wing%20Rebecca%20Yarros&tag=shubhstor0de4-21"
 draft: false
 featured: true
 ---

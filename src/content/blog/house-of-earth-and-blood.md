@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Fantasy"
 tags: ["House of Earth and Blood","Sarah J Maas","Crescent City","Fantasy Romance","Book Review"]
 coverImage: "/images/blog/house-of-earth-and-blood.webp"
-amazonLink: "https://www.amazon.com/s?k=House%20of%20Earth%20and%20Blood&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=House%20of%20Earth%20and%20Blood&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

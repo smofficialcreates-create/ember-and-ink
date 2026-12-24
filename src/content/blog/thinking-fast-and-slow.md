@@ -5,7 +5,7 @@ pubDate: 2026-11-09
 category: "Nonfiction"
 tags: ["psychology","behavioral economics","decision making","cognitive bias","nonfiction books"]
 coverImage: "/images/blog/thinking-fast-and-slow.webp"
-amazonLink: "https://www.amazon.com/s?k=Thinking%2C%20Fast%20and%20Slow&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Thinking%2C%20Fast%20and%20Slow&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

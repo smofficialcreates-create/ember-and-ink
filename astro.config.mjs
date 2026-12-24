@@ -28,6 +28,21 @@ export default defineConfig({
         access: 'public',
         default: 'shubhstor0de4-21',
       }),
+      PUBLIC_AMAZON_DOMAIN: envField.string({
+        context: 'client',
+        access: 'public',
+        default: 'www.amazon.in',
+      }),
+      PUBLIC_AMAZON_TAG_US: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+      PUBLIC_AMAZON_TAG_EU: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
       PUBLIC_GA_MEASUREMENT_ID: envField.string({
         context: 'client',
         access: 'public',

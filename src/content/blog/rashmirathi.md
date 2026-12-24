@@ -5,7 +5,7 @@ pubDate: 2026-11-18
 category: "Poetry & Essays"
 tags: ["Rashmirathi","Ramdhari Singh Dinkar","Hindi Poetry","Mahabharata","Indian Literature","Classic Books"]
 coverImage: "/images/blog/rashmirathi-fallback.webp"
-amazonLink: "https://www.amazon.com/s?k=Rashmirathi&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Rashmirathi&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

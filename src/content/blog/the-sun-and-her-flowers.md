@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Poetry & Essays"
 tags: ["The Sun and Her Flowers","Rupi Kaur","poetry book review","modern poetry","healing poetry"]
 coverImage: "/images/blog/the-sun-and-her-flowers.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Sun%20and%20Her%20Flowers&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Sun%20and%20Her%20Flowers&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

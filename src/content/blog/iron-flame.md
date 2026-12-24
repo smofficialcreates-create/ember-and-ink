@@ -5,7 +5,7 @@ pubDate: 2026-11-06
 category: "Fantasy Romance"
 tags: ["Iron Flame","Rebecca Yarros","Fourth Wing","Fantasy Romance","BookTok","Dragons"]
 coverImage: "/images/blog/iron-flame.webp"
-amazonLink: "https://www.amazon.com/s?k=Iron%20Flame&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Iron%20Flame&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

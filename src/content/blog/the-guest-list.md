@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Mystery & Thriller"
 tags: ["The Guest List","Lucy Foley","Mystery & Thriller","Book Review","Whodunit","Thriller Books"]
 coverImage: "/images/blog/the-guest-list.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Guest%20List&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Guest%20List&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

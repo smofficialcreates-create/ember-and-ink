@@ -5,7 +5,7 @@ pubDate: 2026-12-10
 category: "Mystery & Thriller"
 tags: ["Lucy Foley","The Paris Apartment","Mystery & Thriller","Book Review","Locked Room Mystery"]
 coverImage: "/images/blog/the-paris-apartment.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Paris%20Apartment&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Paris%20Apartment&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

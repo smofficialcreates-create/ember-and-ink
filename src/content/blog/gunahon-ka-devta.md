@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Romance"
 tags: ["Gunahon Ka Devta","Dharamvir Bharati","Hindi Classics","Tragic Romance","Indian Literature"]
 coverImage: "/images/blog/gunahon-ka-devta-fallback.webp"
-amazonLink: "https://www.amazon.com/s?k=Gunahon%20Ka%20Devta&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Gunahon%20Ka%20Devta&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

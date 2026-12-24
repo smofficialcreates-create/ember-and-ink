@@ -5,7 +5,7 @@ pubDate: 2026-12-06
 category: "Fantasy Romance"
 tags: ["Quicksilver","Callie Hart","Fantasy Romance","BookTok","Fae Romance","Enemies to Lovers"]
 coverImage: "/images/blog/quicksilver.webp"
-amazonLink: "https://www.amazon.com/s?k=Quicksilver&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Quicksilver&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

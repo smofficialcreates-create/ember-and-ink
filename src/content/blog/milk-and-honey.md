@@ -5,7 +5,7 @@ pubDate: 2026-12-05
 category: "Poetry & Essays"
 tags: ["Milk and Honey","Rupi Kaur","poetry collection","feminism","healing poetry","BookTok","contemporary poetry"]
 coverImage: "/images/blog/milk-and-honey.webp"
-amazonLink: "https://www.amazon.com/s?k=Milk%20and%20Honey&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Milk%20and%20Honey&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

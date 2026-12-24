@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Contemporary Fiction"
 tags: ["Yaar Papa","Divya Prakash Dubey","Hindi Literature","Father-Daughter Relationship","Indian Fiction","Book Review"]
 coverImage: "/images/blog/yaar-papa.webp"
-amazonLink: "https://www.amazon.com/s?k=Yaar%20Papa&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Yaar%20Papa&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

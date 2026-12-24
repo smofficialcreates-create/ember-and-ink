@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 category: "Mystery & Thriller"
 tags: ["Rock Paper Scissors","Alice Feeney","Psychological Thriller","Book Review","Thriller Books"]
 coverImage: "/images/blog/rock-paper-scissors.webp"
-amazonLink: "https://www.amazon.com/s?k=Rock%20Paper%20Scissors&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Rock%20Paper%20Scissors&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

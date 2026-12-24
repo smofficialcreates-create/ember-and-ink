@@ -5,7 +5,7 @@ pubDate: 2026-12-04
 category: "Nonfiction"
 tags: ["philosophy","friedrich nietzsche","beyond good and evil","classic literature","existentialism"]
 coverImage: "/images/blog/beyond-good-and-evil.webp"
-amazonLink: "https://www.amazon.com/s?k=Beyond%20Good%20and%20Evil&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Beyond%20Good%20and%20Evil&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

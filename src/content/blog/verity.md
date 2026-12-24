@@ -5,7 +5,7 @@ pubDate: 2026-11-10
 category: "Mystery & Thriller"
 tags: ["Colleen Hoover","Verity","Thriller Books","BookTok","Psychological Thriller","Book Review"]
 coverImage: "/images/blog/verity.webp"
-amazonLink: "https://www.amazon.com/s?k=Verity&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Verity&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

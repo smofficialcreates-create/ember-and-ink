@@ -151,7 +151,7 @@ pubDate: ${new Date().toISOString().split('T')[0]}
 category: "${data.category}"
 tags: ${JSON.stringify(data.tags)}
 coverImage: "${localCoverPath}"
-amazonLink: "https://www.amazon.com/s?k=${encodeURIComponent(cleanBookName)}&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=${encodeURIComponent(cleanBookName)}&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---
@@ -162,6 +162,8 @@ ${data.blogContent}
     const pinDir = path.join(process.cwd(), 'pinterest', `${slug}`);
     if (!fs.existsSync(pinDir)) fs.mkdirSync(pinDir, { recursive: true });
     
+    const trackedPinUrl = `https://ember-and-ink.sm-officialcreates.workers.dev/blog/${slug}/?utm_source=Pinterest&utm_medium=organic&utm_campaign=book_review_${slug}`;
+
     fs.writeFileSync(path.join(pinDir, 'pin-text.txt'), 
 `--- PINTEREST POST FOR: ${cleanBookName} ---
 
@@ -171,11 +173,19 @@ ${data.pinTitle}
 DESCRIPTION:
 ${data.pinDescription}
 
+SUGGESTED PIN BANNER CTA (use instead of "Read the Full Review"):
+- "Read My Honest Review + Free Reading Tracker"
+- "See Tropes, Quotes & Where to Buy"
+- "Add to Your Shelf + Check Price"
+
 HASHTAGS:
 ${data.pinHashtags}
 
-LINK TO BLOG:
-https://ember-and-ink.sm-officialcreates.workers.dev/blog/${slug}/`);
+TRACKED LINK TO BLOG (UTM):
+${trackedPinUrl}
+
+FREE TRACKER LEAD MAGNET LINK (UTM):
+https://ember-and-ink.sm-officialcreates.workers.dev/free-tracker/?utm_source=Pinterest&utm_medium=organic&utm_campaign=tracker_${slug}`);
 
     fs.writeFileSync(BOOKS_FILE, books.slice(1).join('\n'));
     console.log(`Success! Published blog and Pinterest text for: ${cleanBookName}`);

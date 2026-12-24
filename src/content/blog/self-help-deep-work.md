@@ -6,7 +6,7 @@ category: "Self-Help"
 tags: ["focus", "productivity", "deep-work", "habits"]
 coverImage: "/images/blog/self-help-deep-work.svg"
 coverAlt: "Deep Work book cover illustration in muted sage green"
-amazonLink: "https://www.amazon.com/dp/1455586692"
+amazonLink: "https://www.amazon.in/s?k=Deep%20Work%20Cal%20Newport&tag=shubhstor0de4-21"
 draft: false
 featured: true
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Poetry & Essays"
 tags: ["The Prophet","Kahlil Gibran","Classic Literature","Philosophical Poetry","Spiritual Books"]
 coverImage: "/images/blog/the-prophet.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Prophet&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Prophet&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

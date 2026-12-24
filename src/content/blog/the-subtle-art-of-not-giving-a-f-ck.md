@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Self-Help"
 tags: ["Mark Manson","Self-Help Books","Book Review","Personal Growth","Mindset Shift"]
 coverImage: "/images/blog/the-subtle-art-of-not-giving-a-f-ck.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Subtle%20Art%20of%20Not%20Giving%20a%20F*ck&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Subtle%20Art%20of%20Not%20Giving%20a%20F*ck&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

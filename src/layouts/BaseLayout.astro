@@ -7,6 +7,7 @@ import Seo from '@components/Seo.astro';
 import CookieConsent from '@components/CookieConsent.astro';
 import Analytics from '@components/Analytics.astro';
 import { PUBLIC_GA_MEASUREMENT_ID } from 'astro:env/client';
+import { AMAZON_TAG_IN, AMAZON_TAG_US, AMAZON_TAG_EU } from '@lib/amazon';
 
 interface Props {
   title: string;
@@ -37,6 +38,12 @@ const isHomepage = Astro.url.pathname === '/';
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {gaId && <meta name="ga-measurement-id" content={gaId} />}
+    <meta
+      name="ember-amazon-config"
+      data-tag-in={AMAZON_TAG_IN}
+      data-tag-us={AMAZON_TAG_US}
+      data-tag-eu={AMAZON_TAG_EU}
+    />
     <Seo {...seo} />
   </head>
   <body class="min-h-screen flex flex-col bg-cream text-ink">
@@ -51,5 +58,6 @@ const isHomepage = Astro.url.pathname === '/';
     <Footer />
     <CookieConsent />
     <Analytics />
+    <script src="/scripts/amazon-region.js" defer></script>
   </body>
 </html>

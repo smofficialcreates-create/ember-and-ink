@@ -1,0 +1,165 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@lib/site';
+import { buildAmazonSearchUrl } from '@lib/amazon';
+
+const gear = [
+  {
+    name: 'Kindle Paperwhite',
+    desc: 'Warm adjustable light for late-night reading without eye strain.',
+    query: 'Kindle Paperwhite',
+    badge: 'Best Upgrade',
+  },
+  {
+    name: 'Warm Amber Clip-On Book Light',
+    desc: 'Blue-light-blocking glow for cozy bedtime chapters.',
+    query: 'amber rechargeable book reading light clip on',
+    badge: 'Under ₹1,000',
+  },
+  {
+    name: 'Wooden Book Stand & Page Holder',
+    desc: 'Hands-free reading at your desk with a classic library aesthetic.',
+    query: 'wooden book stand holder reading',
+    badge: 'Cozy Desk',
+  },
+  {
+    name: 'Hardcover Reading Journal',
+    desc: 'Thick cream paper for quotes, reflections, and book ratings.',
+    query: 'hardcover reading journal book log',
+    badge: 'Gift Pick',
+  },
+];
+---
+
+<BaseLayout
+  title="Resources, Shop & Reader Perks"
+  description="Free reading tools, upcoming digital guides, Inner Circle membership, and curated reading gear from Ember & Ink."
+  url={`${SITE.url}/resources/`}
+>
+  <section class="container-ember py-14 md:py-20">
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.26em] text-burgundy">
+        <span class="text-gold mr-1.5" aria-hidden="true">✦</span>
+        Ember &amp; Ink Shop &amp; Perks
+      </p>
+      <h1 class="mt-3 font-display text-4xl md:text-5xl font-bold text-burgundy">
+        Reading Tools, Guides &amp; Curated Gear
+      </h1>
+      <p class="mt-4 text-base md:text-lg text-muted leading-relaxed">
+        Everything to turn reading into a daily ritual — from our free printable tracker and interactive Sanctuary to upcoming digital editions and trusted reading essentials.
+      </p>
+    </header>
+
+    {/* 3 Tiers */}
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <article class="rounded-card border border-gold/50 bg-paper p-7 shadow-soft flex flex-col justify-between">
+        <div>
+          <span class="inline-block rounded-pill bg-gold-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-burgundy">
+            Free Forever
+          </span>
+          <h2 class="mt-4 font-display text-2xl font-bold text-burgundy">
+            Printable Tracker &amp; Sanctuary
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Use our print-ready PDF reading log and local-first digital bookshelf to track wishlists, starred favorites, quotes, and mood picks.
+          </p>
+        </div>
+        <div class="mt-6 flex flex-col gap-2.5">
+          <a href="/free-tracker/" class="text-center rounded-pill bg-burgundy px-5 py-2.5 text-sm font-semibold text-paper hover:bg-burgundy-dark transition-colors">
+            Get Free Tracker →
+          </a>
+          <a href="/sanctuary/" class="text-center rounded-pill border border-line px-5 py-2.5 text-sm font-semibold text-burgundy hover:border-gold transition-colors">
+            Open Reading Sanctuary
+          </a>
+        </div>
+      </article>
+
+      <article class="rounded-card border border-line bg-paper p-7 shadow-soft flex flex-col justify-between">
+        <div>
+          <span class="inline-block rounded-pill bg-cream border border-line px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted">
+            Digital Editions · Coming Soon
+          </span>
+          <h2 class="mt-4 font-display text-2xl font-bold text-burgundy">
+            Curated Starter Guides
+          </h2>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Downloadable PDF companions including <em>The Ultimate Romantasy Starter Guide</em> and <em>Hindi Classics Reading Companion</em>, plus printable journal bundles.
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href={`mailto:${SITE.email}?subject=Digital%20Guide%20Waitlist`}
+            class="block text-center rounded-pill bg-gold-soft px-5 py-2.5 text-sm font-semibold text-burgundy hover:bg-gold/50 transition-colors"
+          >
+            Join Early-Access List ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="rounded-card border border-line bg-burgundy-dark text-cream p-7 shadow-soft flex flex-col justify-between">
+        <div>
+          <span class="inline-block rounded-pill bg-gold/20 border border-gold/40 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold">
+            Inner Circle · Coming Soon
+          </span>
+          <h2 class="mt-4 font-display text-2xl font-bold text-cream">
+            Membership &amp; Book Club
+          </h2>
+          <p class="mt-2 text-sm text-cream/80 leading-relaxed">
+            Exclusive monthly deep-dive essays, early TBR previews, seasonal mood packs, and a quiet digital book club for devoted readers.
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href={`mailto:${SITE.email}?subject=Inner%20Circle%20Membership`}
+            class="block text-center rounded-pill bg-gold px-5 py-2.5 text-sm font-semibold text-burgundy-dark hover:bg-gold-soft transition-colors"
+          >
+            Request Founding Invite ↗
+          </a>
+        </div>
+      </article>
+    </div>
+
+    {/* High-Ticket Reading Gear */}
+    <section class="mt-16 pt-12 border-t border-line">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Curated Essentials</p>
+        <h2 class="mt-2 font-display text-3xl font-bold text-burgundy">
+          Cozy Reading Gear We Love
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          Automatically routed to your regional Amazon storefront (India, US, or UK/EU).
+        </p>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {gear.map((item) => (
+          <article class="rounded-card border border-line bg-paper p-5 shadow-soft flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gold font-semibold">
+                {item.badge}
+              </span>
+              <h3 class="mt-1.5 font-display text-lg font-bold text-burgundy">
+                {item.name}
+              </h3>
+              <p class="mt-2 text-xs text-muted leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+            <a
+              href={buildAmazonSearchUrl(item.query, 'in')}
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              class="mt-5 inline-flex items-center justify-center rounded-pill bg-burgundy px-4 py-2 text-xs font-semibold text-paper hover:bg-burgundy-dark transition-colors"
+            >
+              Check Price on Amazon ↗
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 text-xs text-muted">
+        {SITE.amazonDisclosure}
+      </p>
+    </section>
+  </section>
+</BaseLayout>

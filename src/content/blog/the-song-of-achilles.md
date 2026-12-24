@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Historical Fiction"
 tags: ["The Song of Achilles","Madeline Miller","Greek Mythology","LGBTQ+ Romance","BookTok Favorites"]
 coverImage: "/images/blog/the-song-of-achilles.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Song%20of%20Achilles&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Song%20of%20Achilles&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

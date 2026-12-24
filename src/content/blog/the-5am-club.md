@@ -5,7 +5,7 @@ pubDate: 2026-11-11
 category: "Self-Help"
 tags: ["productivity","morning routine","personal growth","habit building","book review"]
 coverImage: "/images/blog/the-5am-club.webp"
-amazonLink: "https://www.amazon.com/s?k=The%205AM%20Club&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%205AM%20Club&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

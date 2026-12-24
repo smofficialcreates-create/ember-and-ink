@@ -5,7 +5,7 @@ pubDate: 2026-11-03
 category: "Fantasy Romance"
 tags: ["ACOTAR","Sarah J Maas","Fantasy Romance","BookTok","Fae Romance"]
 coverImage: "/images/blog/a-court-of-thorns-and-roses.webp"
-amazonLink: "https://www.amazon.com/s?k=A%20Court%20of%20Thorns%20and%20Roses&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=A%20Court%20of%20Thorns%20and%20Roses&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

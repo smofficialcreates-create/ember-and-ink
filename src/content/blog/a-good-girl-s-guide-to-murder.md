@@ -5,7 +5,7 @@ pubDate: 2026-12-12
 category: "Mystery & Thriller"
 tags: ["A Good Girl's Guide to Murder","Holly Jackson","YA Thriller","Book Review","Mystery Books"]
 coverImage: "/images/blog/a-good-girl-s-guide-to-murder.webp"
-amazonLink: "https://www.amazon.com/s?k=A%20Good%20Girl's%20Guide%20to%20Murder&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=A%20Good%20Girl's%20Guide%20to%20Murder&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

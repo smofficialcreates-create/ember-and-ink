@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Fantasy Romance"
 tags: ["Bride","Ali Hazelwood","Fantasy Romance","Book Review","Vampires and Werewolves","Enemies to Lovers"]
 coverImage: "/images/blog/bride.webp"
-amazonLink: "https://www.amazon.com/s?k=Bride&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Bride&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

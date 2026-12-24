@@ -5,7 +5,7 @@ pubDate: 2026-11-17
 category: "Self-Help"
 tags: ["The Mountain Is You","Brianna Wiest","self sabotage","personal growth","book review","mental health"]
 coverImage: "/images/blog/the-mountain-is-you.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Mountain%20Is%20You&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Mountain%20Is%20You&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

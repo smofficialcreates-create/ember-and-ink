@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Self-Help"
 tags: ["Ikigai","Japanese philosophy","find your purpose","personal growth","mindfulness"]
 coverImage: "/images/blog/ikigai.webp"
-amazonLink: "https://www.amazon.com/s?k=Ikigai&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Ikigai&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Young Adult"
 tags: ["The Cruel Prince","Holly Black","YA Fantasy","Fae Books","Enemies to Lovers"]
 coverImage: "/images/blog/the-cruel-prince.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Cruel%20Prince&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Cruel%20Prince&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

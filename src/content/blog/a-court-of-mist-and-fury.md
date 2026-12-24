@@ -5,7 +5,7 @@ pubDate: 2026-11-16
 category: "Fantasy Romance"
 tags: ["ACOTAR","Sarah J Maas","Fantasy Romance","BookTok","Enemies to Lovers"]
 coverImage: "/images/blog/a-court-of-mist-and-fury.webp"
-amazonLink: "https://www.amazon.com/s?k=A%20Court%20of%20Mist%20and%20Fury&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=A%20Court%20of%20Mist%20and%20Fury&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

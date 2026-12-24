@@ -5,7 +5,7 @@ pubDate: 2026-11-27
 category: "Nonfiction"
 tags: ["history","anthropology","sapiens","yuval noah harari","book review","nonfiction must reads"]
 coverImage: "/images/blog/sapiens.webp"
-amazonLink: "https://www.amazon.com/s?k=Sapiens&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Sapiens&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

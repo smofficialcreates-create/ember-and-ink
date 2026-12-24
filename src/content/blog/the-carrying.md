@@ -5,7 +5,7 @@ pubDate: 2026-12-05
 category: "Poetry & Essays"
 tags: ["Ada Limon","The Carrying","Contemporary Poetry","Book Review","Poetry Collection"]
 coverImage: "/images/blog/the-carrying.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Carrying&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Carrying&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

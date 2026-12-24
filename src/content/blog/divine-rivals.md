@@ -5,7 +5,7 @@ pubDate: 2026-11-22
 category: "Fantasy Romance"
 tags: ["Divine Rivals","Rebecca Ross","Fantasy Romance","BookTok","Enemies to Lovers","YA Fantasy"]
 coverImage: "/images/blog/divine-rivals.webp"
-amazonLink: "https://www.amazon.com/s?k=Divine%20Rivals&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Divine%20Rivals&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

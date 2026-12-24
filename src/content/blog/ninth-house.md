@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Fantasy"
 tags: ["Ninth House","Leigh Bardugo","Dark Academia","Urban Fantasy","Yale Secret Societies","Book Review"]
 coverImage: "/images/blog/ninth-house.webp"
-amazonLink: "https://www.amazon.com/s?k=Ninth%20House&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Ninth%20House&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

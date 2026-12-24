@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Contemporary Fiction"
 tags: ["Classic Literature","Existentialism","Philosophical Fiction","Franz Kafka","Book Review"]
 coverImage: "/images/blog/the-trial.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Trial&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Trial&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

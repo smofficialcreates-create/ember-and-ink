@@ -1,0 +1,48 @@
+---
+/**
+ * Reusable inline Lead Magnet Banner.
+ * Matches Ember & Ink's Cream / Burgundy / Gold luxury editorial aesthetic.
+ */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<aside
+  class:list={[
+    'relative overflow-hidden rounded-card border border-gold/40 bg-gradient-to-br from-cream via-paper to-gold-soft/35 shadow-soft',
+    compact ? 'p-5 my-8' : 'p-6 md:p-8 my-12',
+  ]}
+  aria-label="Free printable reading tracker and personal bookshelf"
+>
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+    <div class="max-w-xl">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-burgundy">
+        <span class="text-gold mr-1.5" aria-hidden="true">✦</span>
+        Free Reader Tool
+      </p>
+      <h2 class:list={['font-display font-bold text-burgundy mt-1.5', compact ? 'text-xl' : 'text-2xl md:text-3xl']}>
+        Track Your Reading Like a Main Character
+      </h2>
+      <p class="mt-2 text-sm text-muted leading-relaxed">
+        Download our free printable <strong>Ember &amp; Ink Reading Tracker</strong> or open the interactive <strong>Reading Sanctuary</strong> to save wishlists, starred favorites, quotes, and lessons learned — zero login required.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3 shrink-0">
+      <a
+        href="/free-tracker/"
+        class="inline-flex items-center justify-center rounded-pill bg-burgundy px-5 py-2.5 text-sm font-semibold text-paper shadow-sm hover:bg-burgundy-dark transition-colors"
+      >
+        Get Free Tracker →
+      </a>
+      <a
+        href="/sanctuary/"
+        class="inline-flex items-center justify-center rounded-pill border border-burgundy/30 bg-paper px-5 py-2.5 text-sm font-semibold text-burgundy hover:border-gold transition-colors"
+      >
+        Open My Shelf
+      </a>
+    </div>
+  </div>
+</aside>

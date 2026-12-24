@@ -5,7 +5,7 @@ pubDate: 2026-11-14
 category: "Fantasy Romance"
 tags: ["Once Upon a Broken Heart","Stephanie Garber","YA Fantasy","Fates and Fables","Book Review"]
 coverImage: "/images/blog/once-upon-a-broken-heart.webp"
-amazonLink: "https://www.amazon.com/s?k=Once%20Upon%20a%20Broken%20Heart&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Once%20Upon%20a%20Broken%20Heart&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

@@ -26,12 +26,12 @@ export const NAV: ReadonlyArray<{
   href: string;
   highlight?: boolean;
 }> = [
-  { label: 'Self-Help', href: '/categories/self-help/', highlight: true },
-  { label: 'Fantasy Romance', href: '/categories/fantasy-romance/', highlight: true },
-  { label: 'Philosophy', href: '/categories/philosophy/', highlight: true },
-  { label: 'Hindi Classics', href: '/categories/hindi-classics/', highlight: true },
+  { label: 'Sanctuary', href: '/sanctuary/', highlight: true },
+  { label: 'Free Tracker', href: '/free-tracker/', highlight: true },
+  { label: 'Resources', href: '/resources/' },
   { label: 'Reviews', href: '/reviews/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'FAQ', href: '/faq/' },
+  { label: 'Self-Help', href: '/categories/self-help/' },
+  { label: 'Fantasy Romance', href: '/categories/fantasy-romance/' },
   { label: 'About', href: '/about/' },
 ];

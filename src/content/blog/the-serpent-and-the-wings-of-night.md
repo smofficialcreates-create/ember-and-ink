@@ -5,7 +5,7 @@ pubDate: 2026-11-12
 category: "Fantasy Romance"
 tags: ["fantasy romance","booktok","vampire romance","enemies to lovers","the serpent and the wings of night"]
 coverImage: "/images/blog/the-serpent-and-the-wings-of-night.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Serpent%20and%20the%20Wings%20of%20Night&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Serpent%20and%20the%20Wings%20of%20Night&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

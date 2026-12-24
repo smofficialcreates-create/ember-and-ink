@@ -5,7 +5,7 @@ pubDate: 2026-12-04
 category: "Historical Fiction"
 tags: ["Munshi Premchand","Classic Literature","Indian Literature","Historical Fiction","Hindi Classics"]
 coverImage: "/images/blog/rangbhoomi-fallback.webp"
-amazonLink: "https://www.amazon.com/s?k=Rangbhoomi&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Rangbhoomi&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

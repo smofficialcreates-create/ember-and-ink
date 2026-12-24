@@ -5,7 +5,7 @@ pubDate: 2026-11-04
 category: "Nonfiction"
 tags: ["personal finance","wealth building","money mindset","investing psychology","nonfiction book review"]
 coverImage: "/images/blog/the-psychology-of-money.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Psychology%20of%20Money&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Psychology%20of%20Money&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

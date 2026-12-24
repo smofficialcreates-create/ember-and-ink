@@ -5,7 +5,7 @@ pubDate: 2026-12-04
 category: "Poetry & Essays"
 tags: ["Hindi Poetry","Chhayavad","Classic Literature","Indian Poetry","Suryakant Tripathi Nirala"]
 coverImage: "/images/blog/anamika-fallback.webp"
-amazonLink: "https://www.amazon.com/s?k=Anamika&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Anamika&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

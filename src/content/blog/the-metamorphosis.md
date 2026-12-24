@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Horror"
 tags: ["Classic Literature","Absurdism","Kafkaesque","Existentialism","Book Review"]
 coverImage: "/images/blog/the-metamorphosis.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Metamorphosis&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Metamorphosis&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

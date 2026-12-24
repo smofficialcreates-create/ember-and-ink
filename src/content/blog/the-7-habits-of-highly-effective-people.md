@@ -5,7 +5,7 @@ pubDate: 2026-11-26
 category: "Self-Help"
 tags: ["personal development","habit building","productivity","leadership","classic self-help"]
 coverImage: "/images/blog/the-7-habits-of-highly-effective-people.webp"
-amazonLink: "https://www.amazon.com/s?k=The%207%20Habits%20of%20Highly%20Effective%20People&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%207%20Habits%20of%20Highly%20Effective%20People&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

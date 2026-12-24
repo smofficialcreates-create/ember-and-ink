@@ -5,7 +5,7 @@ pubDate: 2026-11-13
 category: "Self-Help"
 tags: ["David Goggins","Cant Hurt Me","Mindset","Resilience","Memoir","Personal Growth"]
 coverImage: "/images/blog/can-t-hurt-me.webp"
-amazonLink: "https://www.amazon.com/s?k=Can't%20Hurt%20Me&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Can't%20Hurt%20Me&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

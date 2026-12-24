@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Poetry & Essays"
 tags: ["classic literature","existentialism","fyodor dostoevsky","notes from underground","philosophical fiction"]
 coverImage: "/images/blog/notes-from-underground.webp"
-amazonLink: "https://www.amazon.com/s?k=Notes%20from%20Underground&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Notes%20from%20Underground&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

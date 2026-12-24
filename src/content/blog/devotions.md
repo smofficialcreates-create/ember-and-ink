@@ -5,7 +5,7 @@ pubDate: 2026-12-05
 category: "Poetry & Essays"
 tags: ["Mary Oliver","Devotions","Poetry Collection","Nature Poetry","Mindfulness"]
 coverImage: "/images/blog/devotions.webp"
-amazonLink: "https://www.amazon.com/s?k=Devotions&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Devotions&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

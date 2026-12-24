@@ -5,7 +5,7 @@ pubDate: 2026-12-01
 category: "Fantasy"
 tags: ["The Alchemist","Paulo Coelho","Book Review","Classic Books","Inspirational Books"]
 coverImage: "/images/blog/the-alchemist.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Alchemist&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Alchemist&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

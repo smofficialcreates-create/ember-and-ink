@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Romance"
 tags: ["Musafir Cafe","Divya Prakash Dubey","Hindi Literature","Modern Romance","Indian Authors","Travel Romance","Book Review"]
 coverImage: "/images/blog/musafir-cafe.webp"
-amazonLink: "https://www.amazon.com/s?k=Musafir%20Cafe&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Musafir%20Cafe&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

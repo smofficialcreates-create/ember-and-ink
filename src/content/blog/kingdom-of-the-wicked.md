@@ -5,7 +5,7 @@ pubDate: 2026-12-08
 category: "Fantasy Romance"
 tags: ["Kingdom of the Wicked","Kerri Maniscalco","Fantasy Romance","Enemies to Lovers","BookTok"]
 coverImage: "/images/blog/kingdom-of-the-wicked.webp"
-amazonLink: "https://www.amazon.com/s?k=Kingdom%20of%20the%20Wicked&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Kingdom%20of%20the%20Wicked&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

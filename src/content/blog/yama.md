@@ -5,7 +5,7 @@ pubDate: 2026-12-04
 category: "Poetry & Essays"
 tags: ["Mahadevi Verma","Yama poetry","Indian literature","Chhayavaad","classic poetry","Hindi literature","feminist poetry"]
 coverImage: "/images/blog/yama-fallback.webp"
-amazonLink: "https://www.amazon.com/s?k=Yama&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Yama&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

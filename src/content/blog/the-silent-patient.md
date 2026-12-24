@@ -5,7 +5,7 @@ pubDate: 2026-11-05
 category: "Mystery & Thriller"
 tags: ["The Silent Patient","Alex Michaelides","Psychological Thriller","Book Review","Plot Twist Books"]
 coverImage: "/images/blog/the-silent-patient.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Silent%20Patient&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Silent%20Patient&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

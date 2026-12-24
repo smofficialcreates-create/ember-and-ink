@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Contemporary Fiction"
 tags: ["Terms and Conditions Apply","Divya Prakash Dubey","Modern Relationships","Indian Fiction","Book Review"]
 coverImage: "/images/blog/terms-and-conditions-apply.webp"
-amazonLink: "https://www.amazon.com/s?k=Terms%20and%20Conditions%20Apply&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Terms%20and%20Conditions%20Apply&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

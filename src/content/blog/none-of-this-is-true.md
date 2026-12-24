@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Mystery & Thriller"
 tags: ["Lisa Jewell","None of This Is True","Psychological Thriller","True Crime","Book Review","Bestseller"]
 coverImage: "/images/blog/none-of-this-is-true.webp"
-amazonLink: "https://www.amazon.com/s?k=None%20of%20This%20Is%20True&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=None%20of%20This%20Is%20True&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

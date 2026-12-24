@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Historical Fiction"
 tags: ["Munshi Premchand","Classic Literature","Indian Fiction","Gaban","Classic Book Review"]
 coverImage: "/images/blog/gaban.webp"
-amazonLink: "https://www.amazon.com/s?k=Gaban&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Gaban&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Mystery & Thriller"
 tags: ["Gone Girl","Gillian Flynn","Psychological Thriller","Mystery Books","Book Review","Plot Twists"]
 coverImage: "/images/blog/gone-girl.webp"
-amazonLink: "https://www.amazon.com/s?k=Gone%20Girl&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Gone%20Girl&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

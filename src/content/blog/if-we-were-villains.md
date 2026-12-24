@@ -5,7 +5,7 @@ pubDate: 2026-11-20
 category: "Mystery & Thriller"
 tags: ["If We Were Villains","Dark Academia","BookTok","Thriller","Shakespeare"]
 coverImage: "/images/blog/if-we-were-villains.webp"
-amazonLink: "https://www.amazon.com/s?k=If%20We%20Were%20Villains&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=If%20We%20Were%20Villains&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

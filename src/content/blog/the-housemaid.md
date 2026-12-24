@@ -5,7 +5,7 @@ pubDate: 2026-11-21
 category: "Mystery & Thriller"
 tags: ["The Housemaid","Freida McFadden","Thriller Books","BookTok","Psychological Thriller"]
 coverImage: "/images/blog/the-housemaid.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Housemaid&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Housemaid&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

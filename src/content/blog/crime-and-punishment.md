@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Historical Fiction"
 tags: ["classic literature","fyodor dostoevsky","crime and punishment","psychological thriller","russian literature"]
 coverImage: "/images/blog/crime-and-punishment.webp"
-amazonLink: "https://www.amazon.com/s?k=Crime%20and%20Punishment&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Crime%20and%20Punishment&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

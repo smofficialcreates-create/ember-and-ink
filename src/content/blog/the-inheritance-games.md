@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Young Adult"
 tags: ["The Inheritance Games","YA Mystery","BookTok","Riddles and Puzzles","Young Adult Books"]
 coverImage: "/images/blog/the-inheritance-games.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Inheritance%20Games&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Inheritance%20Games&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

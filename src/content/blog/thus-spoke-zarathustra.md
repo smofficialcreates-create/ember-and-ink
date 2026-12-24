@@ -5,7 +5,7 @@ pubDate: 2026-12-03
 category: "Nonfiction"
 tags: ["philosophy","friedrich nietzsche","thus spoke zarathustra","classic literature","existentialism"]
 coverImage: "/images/blog/thus-spoke-zarathustra.webp"
-amazonLink: "https://www.amazon.com/s?k=Thus%20Spoke%20Zarathustra&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Thus%20Spoke%20Zarathustra&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Fantasy"
 tags: ["Circe","Madeline Miller","Greek Mythology","Feminist Retelling","Book Review"]
 coverImage: "/images/blog/circe.webp"
-amazonLink: "https://www.amazon.com/s?k=Circe&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Circe&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

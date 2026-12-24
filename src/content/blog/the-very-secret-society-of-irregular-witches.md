@@ -5,7 +5,7 @@ pubDate: 2026-12-08
 category: "Fantasy Romance"
 tags: ["cozy fantasy","witch romance","found family","book review","comfort reads"]
 coverImage: "/images/blog/the-very-secret-society-of-irregular-witches.webp"
-amazonLink: "https://www.amazon.com/s?k=The%20Very%20Secret%20Society%20of%20Irregular%20Witches&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=The%20Very%20Secret%20Society%20of%20Irregular%20Witches&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

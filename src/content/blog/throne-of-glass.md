@@ -5,7 +5,7 @@ pubDate: 2026-11-25
 category: "Fantasy"
 tags: ["Throne of Glass","Sarah J. Maas","YA Fantasy","Book Review","Fantasy Books"]
 coverImage: "/images/blog/throne-of-glass.webp"
-amazonLink: "https://www.amazon.com/s?k=Throne%20of%20Glass&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Throne%20of%20Glass&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

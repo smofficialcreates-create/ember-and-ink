@@ -5,7 +5,7 @@ pubDate: 2026-12-02
 category: "Historical Fiction"
 tags: ["Indian Literature","Classic Novels","Tragedy","Social Commentary","Premchand"]
 coverImage: "/images/blog/godaan.webp"
-amazonLink: "https://www.amazon.com/s?k=Godaan&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Godaan&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

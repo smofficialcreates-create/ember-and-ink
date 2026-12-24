@@ -5,7 +5,7 @@ pubDate: 2026-12-05
 category: "Fantasy Romance"
 tags: ["Powerless","Lauren Roberts","Fantasy Romance","BookTok","Enemies to Lovers","YA Fantasy"]
 coverImage: "/images/blog/powerless.webp"
-amazonLink: "https://www.amazon.com/s?k=Powerless&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Powerless&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---

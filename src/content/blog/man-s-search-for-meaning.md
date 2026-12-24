@@ -5,7 +5,7 @@ pubDate: 2026-11-24
 category: "Nonfiction"
 tags: ["viktor frankl","mans search for meaning","psychology books","existentialism","memoir","personal growth"]
 coverImage: "/images/blog/man-s-search-for-meaning.webp"
-amazonLink: "https://www.amazon.com/s?k=Man's%20Search%20for%20Meaning&tag=shubhstor0de4-21"
+amazonLink: "https://www.amazon.in/s?k=Man's%20Search%20for%20Meaning&tag=shubhstor0de4-21"
 draft: false
 featured: false
 ---
